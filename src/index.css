@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 234 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 234 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 40% 12%;
+
+    --primary: 241 52% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 30% 95%;
+    --secondary-foreground: 241 52% 47%;
+
+    --muted: 220 20% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 241 52% 94%;
+    --accent-foreground: 241 52% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 88%;
+    --ring: 241 52% 47%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 241 52% 47%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 241 52% 47%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* =========================================== */
+/* CUSTOM CURSOR                               */
+/* =========================================== */
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #1a00b2;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px 4px rgba(26, 0, 178, 0.4);
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* =========================================== */
+/* GRADIENT MESH BACKGROUND                    */
+/* =========================================== */
+
+.bg-gradient-mesh {
+  background-color: #fafbff;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(26, 0, 178, 0.06) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(26, 0, 178, 0.03) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(26, 0, 178, 0.05) 0px, transparent 50%),
+    radial-gradient(at 90% 70%, rgba(26, 0, 178, 0.02) 0px, transparent 50%),
+    radial-gradient(at 10% 60%, rgba(26, 0, 178, 0.03) 0px, transparent 40%);
+}
+
+/* =========================================== */
+/* AMBIENT FLOATING ORBS                       */
+/* =========================================== */
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.ambient-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(26, 0, 178, 0.08);
+  top: -100px;
+  right: -100px;
+  animation: float-orb 20s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(26, 0, 178, 0.05);
+  bottom: -50px;
+  left: -80px;
+  animation: float-orb 25s ease-in-out infinite reverse;
+}
+
+.ambient-orb-3 {
+  width: 250px;
+  height: 250px;
+  background: rgba(26, 0, 178, 0.04);
+  top: 40%;
+  left: 50%;
+  animation: float-orb 18s ease-in-out infinite 5s;
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(15px, 30px) scale(1.02); }
+}
+
+/* =========================================== */
+/* 3D CARD SYSTEM                              */
+/* =========================================== */
+
+.card-3d-perspective {
+  perspective: 1500px;
+}
+
+.card-3d {
+  transform: rotateX(var(--rotateX, 0deg)) rotateY(var(--rotateY, 0deg));
+  transition: transform 0.12s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--shine-opacity, 0);
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    700px circle at var(--mouseX, 50%) var(--mouseY, 50%),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(26, 0, 178, 0.06) 25%,
+    rgba(26, 0, 178, 0.03) 45%,
+    transparent 65%
+  );
+}
+
+.card-glow-shadow {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 10px 40px -6px rgba(26, 0, 178, 0.08),
+    0 20px 60px -10px rgba(26, 0, 178, 0.05);
+  transition: box-shadow 0.5s ease;
+}
+
+.card-3d-perspective:hover .card-glow-shadow {
+  box-shadow:
+    0 8px 16px -4px rgba(0, 0, 0, 0.06),
+    0 20px 60px -10px rgba(26, 0, 178, 0.15),
+    0 30px 80px -15px rgba(26, 0, 178, 0.1);
+}
+
+/* =========================================== */
+/* SHIMMER BAR                                 */
+/* =========================================== */
+
+@keyframes shimmer-bar {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* =========================================== */
+/* AVATAR RING ANIMATION                       */
+/* =========================================== */
+
+.avatar-ring {
+  position: relative;
+  padding: 4px;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #1a00b2, #4a2fff, #1a00b2, #0d0066);
+  background-size: 300% 300%;
+  animation: gradient-rotate 4s ease infinite;
+}
+
+@keyframes gradient-rotate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* =========================================== */
+/* INFO FIELD STAGGERED ANIMATION              */
+/* =========================================== */
+
+.info-field {
+  opacity: 0;
+  transform: translateX(-24px);
+  animation: slide-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slide-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================== */
+/* EMPLOYEE MINI CARD ANIMATION                */
+/* =========================================== */
+
+.employee-mini-card {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================== */
+/* HEADER ENTRANCE                             */
+/* =========================================== */
+
+.header-entrance {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: header-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes header-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================== */
+/* CARD ENTRANCE                               */
+/* =========================================== */
+
+.card-entrance {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  animation: card-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+@keyframes card-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================== */
+/* QR CODE HOVER                               */
+/* =========================================== */
+
+.qr-container {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease;
+}
+
+.qr-container:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 32px rgba(63, 60, 181, 0.12);
+}
+
+/* =========================================== */
+/* SCROLLBAR                                   */
+/* =========================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 0, 178, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 0, 178, 0.25);
+}
+
+/* =========================================== */
+/* SELECTION COLOR                             */
+/* =========================================== */
+
+::selection {
+  background: rgba(26, 0, 178, 0.15);
+  color: #1a1a2e;
+}
+
+/* =========================================== */
+/* PRINT STYLES                                */
+/* =========================================== */
+
+@media print {
+  .no-print,
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .ambient-orb {
+    display: none !important;
+  }
+}
+
+/* =========================================== */
+/* RESPONSIVE TOUCH DEVICE OPTIMIZATIONS       */
+/* =========================================== */
+
+@media (pointer: coarse) {
+  .card-3d {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-shine {
+    display: none;
+  }
+
+  .card-3d-perspective:hover .card-glow-shadow {
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.04),
+      0 10px 40px -6px rgba(26, 0, 178, 0.08);
+  }
+}

@@ -1,0 +1,185 @@
+export interface Employee {
+  name: string;
+  designation: string;
+  email: string;
+  contact: string;
+  cnic: string;
+  joiningDate: string;
+  empId: string;
+}
+
+export const COMPANY = {
+  name: "VisionTact",
+  logo: "/visiontact-logo.png",
+  address: "4th Floor, GB Tower, Gulberg Greens, Executive Block, Islamabad",
+  phone: "+92 51 6108226",
+  website: "visiontact.com",
+  primaryColor: "#1a00b2",
+  accentColor: "#1a00b2",
+} as const;
+
+export const employees: Employee[] = [
+  {
+    name: "Qadeer Ahmad",
+    designation: "AI Engineer",
+    email: "qadeer.ahmad@gmail.com",
+    contact: "+92 301 1231122",
+    cnic: "38201-6263382-1",
+    joiningDate: "29 Dec 2025",
+    empId: "VTPK-EC-001",
+  },
+  {
+    name: "Muhammad Aneeq",
+    designation: "AI Engineer",
+    email: "muhammad.aneeq@visiontact.com",
+    contact: "+92 333 0245529",
+    cnic: "37405-3609317-9",
+    joiningDate: "5 Jan 2026",
+    empId: "VTPK-EC-002",
+  },
+  {
+    name: "Eisha Arif",
+    designation: "HR & Admin Manager",
+    email: "eisha.arif@visiontact.com",
+    contact: "+92 339 0091033",
+    cnic: "37201-0123271-2",
+    joiningDate: "7 Jan 2026",
+    empId: "VTPK-EC-003",
+  },
+  {
+    name: "Abdul Hannan Baig",
+    designation: "AI Engineer",
+    email: "hannan.baig@visiontact.com",
+    contact: "+92 332 8844895",
+    cnic: "37201-9071124-7",
+    joiningDate: "2 Feb 2026",
+    empId: "VTPK-EC-004",
+  },
+  {
+    name: "Mahir Ahmed",
+    designation: "Frontend Developer",
+    email: "mahir.ahmed@visiontact.com",
+    contact: "+92 348 4161552",
+    cnic: "34402-8536638-3",
+    joiningDate: "2 Feb 2026",
+    empId: "VTPK-EC-005",
+  },
+  {
+    name: "Mubashar Ali",
+    designation: "AI Engineer",
+    email: "mubashar.ali@visiontact.com",
+    contact: "+92 311 5245902",
+    cnic: "36302-0503985-9",
+    joiningDate: "2 Feb 2026",
+    empId: "VTPK-EC-006",
+  },
+  {
+    name: "Bilal Aftab",
+    designation: "Software Quality Assurance Engineer",
+    email: "bilal.aftab@visiontact.com",
+    contact: "+92 344 5537780",
+    cnic: "82101-7764303-1",
+    joiningDate: "11 Feb 2026",
+    empId: "VTPK-EC-007",
+  },
+  {
+    name: "Adnan Ahmed",
+    designation: "Product Manager",
+    email: "adnan.ahmed@visiontact.com",
+    contact: "+92 314 5020304",
+    cnic: "37405-7334848-9",
+    joiningDate: "1 Apr 2026",
+    empId: "VTPK-EC-008",
+  },
+  {
+    name: "Mahnoor Amjad",
+    designation: "Product Research Associate",
+    email: "mahnoor.amjad@visiontact.com",
+    contact: "+92 301 6350133",
+    cnic: "38303-0330030-0",
+    joiningDate: "1 Apr 2026",
+    empId: "VTPK-EC-009",
+  },
+  {
+    name: "Manahil Ahmed",
+    designation: "UI/UX Designer",
+    email: "manahil.ahmed@visiontact.com",
+    contact: "+92 306 5087478",
+    cnic: "37405-1928015-6",
+    joiningDate: "1 Apr 2026",
+    empId: "VTPK-EC-010",
+  },
+  {
+    name: "Zulaikha Naseer",
+    designation: "Junior Graphic Designer",
+    email: "zulaikha.naseer@visiontact.com",
+    contact: "+92 318 5210997",
+    cnic: "37405-2476054-4",
+    joiningDate: "2 Mar 2026",
+    empId: "VTPK-EC-011",
+  },
+  {
+    name: "Hassan Tariq",
+    designation: "Digital Marketing Specialist",
+    email: "hassan.tariq@visiontact.com",
+    contact: "+92 311 5495345",
+    cnic: "61101-0307669-3",
+    joiningDate: "2 Mar 2026",
+    empId: "VTPK-EC-012",
+  },
+  {
+    name: "Shah Fahad",
+    designation: "Graphic Designer",
+    email: "shah.fahad@visiontact.com",
+    contact: "+92 332 5362011",
+    cnic: "37101-6339291-7",
+    joiningDate: "3 Mar 2026",
+    empId: "VTPK-EC-013",
+  },
+  {
+    name: "Amna Khan Yousafzai",
+    designation: "Lead Project Strategist",
+    email: "amna@visiontact.com",
+    contact: "+92 311 0412677",
+    cnic: "35202-4317026-2",
+    joiningDate: "2 Mar 2026",
+    empId: "VTPK-EC-014",
+  },
+];
+
+export function getEmployeeById(empId: string): Employee | undefined {
+  return employees.find(
+    (e) => e.empId.toLowerCase() === empId.toLowerCase()
+  );
+}
+
+export function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+}
+
+const AVATAR_GRADIENTS = [
+  "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+  "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+  "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+  "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+  "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+  "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
+  "linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)",
+  "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
+  "linear-gradient(135deg, #f5576c 0%, #ff8a56 100%)",
+  "linear-gradient(135deg, #5ee7df 0%, #b490ca 100%)",
+  "linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)",
+  "linear-gradient(135deg, #c471f5 0%, #fa71cd 100%)",
+  "linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%)",
+  "linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)",
+];
+
+export function getAvatarGradient(index: number): string {
+  return AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length];
+}
